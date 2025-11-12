@@ -1,0 +1,27 @@
+import streamlit as st
+import random
+
+st.title("Rock Paper Scissors")
+st.write("Play Rock Paper Scissors against the computer!")
+
+choices = ["Rock", "Paper", "Scissors"]
+
+user_choice = st.radio("Choose your move:", choices)
+
+if st.button("Play!"):
+    computer_choice = random.choice(choices)
+    st.write(f"**You:** {user_choice}")
+    st.write(f"**Computer:** {computer_choice}")
+
+    if user_choice == computer_choice:
+        result = "It's a tie!"
+    elif (
+        (user_choice == "Rock" and computer_choice == "Scissors") or
+        (user_choice == "Paper" and computer_choice == "Rock") or
+        (user_choice == "Scissors" and computer_choice == "Paper")
+    ):
+        result = "You win!"
+    else:
+        result = "Computer wins!"
+
+    st.success(result)
